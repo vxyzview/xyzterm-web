@@ -424,6 +424,7 @@ code {
   z-index: 1;
   width: 100%;
   max-width: 540px;
+  margin: 0;
   overflow: hidden;
   background: #000;
   border: 1px solid var(--outline-variant);
@@ -798,6 +799,11 @@ code {
   background: var(--surface-container);
   border: 1px solid var(--surface-container-highest);
   border-radius: clamp(28px, 4vw, 48px);
+}
+
+.engine-panel > *,
+.get-panel > * {
+  min-width: 0;
 }
 .engine-panel::before {
   content: "";
@@ -1255,6 +1261,7 @@ code {
   .steps li { grid-template-columns: 34px minmax(0, 1fr); }
 
   .cmp thead { display: none; }
+  .cmp-caption { display: block; }
   .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
   .cmp tr { padding: 14px 0; border-bottom: 1px solid var(--surface-container-highest); }
   .cmp th, .cmp td { padding: 0; border: 0; }

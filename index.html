@@ -49,6 +49,7 @@
       <div class="appbar-links">
         <a href="#highlights">Highlights</a>
         <a href="#engine">Engine</a>
+        <a href="#compare">Compare</a>
         <a href="#screens">Screens</a>
         <a href="#get">Get started</a>
       </div>
@@ -262,6 +263,121 @@
           </div>
         </figure>
       </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <caption class="cmp-caption">C proot, in the history &rarr; Rust proot, in the app</caption>
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Aspect</span></th><th scope="col">C proot</th><th scope="col" class="mine">xyzterm proot</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Language</th>
+              <td data-label="C proot">C</td>
+              <td data-label="xyzterm proot" class="mine">Rust</td>
+            </tr>
+            <tr>
+              <th scope="row">Shape</th>
+              <td data-label="C proot">~40k lines of C and headers, plus a bundled talloc</td>
+              <td data-label="xyzterm proot" class="mine">56 crates, every crate with its own test suite</td>
+            </tr>
+            <tr>
+              <th scope="row">Memory</th>
+              <td data-label="C proot">Manual, through a talloc arena</td>
+              <td data-label="xyzterm proot" class="mine">Owned values. <code>unsafe</code> only at the OS boundary, each block with its <code>SAFETY:</code> reason</td>
+            </tr>
+            <tr>
+              <th scope="row">Errors</th>
+              <td data-label="C proot">Error codes returned as errno</td>
+              <td data-label="xyzterm proot" class="mine"><code>Result&lt;T, i32&gt;</code> carrying the C's own errno - and the same message text</td>
+            </tr>
+            <tr>
+              <th scope="row">Proof</th>
+              <td data-label="C proot">The reference behavior itself</td>
+              <td data-label="xyzterm proot" class="mine">823 cases recorded from the C, replayed byte for byte; 24 CLI invocations, byte-exact, answered entirely by the Rust; 1,334 tests</td>
+            </tr>
+            <tr>
+              <th scope="row">Coverage</th>
+              <td data-label="C proot">The extensions, the loader, seccomp, ptrace/wait, the 32-on-64 ABI plumbing</td>
+              <td data-label="xyzterm proot" class="mine">All of it: fake ids, hidden files, symlink size, port switch, kernel compatibility, hard links, SysV IPC, ashmem, netlink, seccomp/SIGSYS, ptrace/wait, 32-on-64</td>
+            </tr>
+            <tr>
+              <th scope="row">Build</th>
+              <td data-label="C proot">CMake and the NDK</td>
+              <td data-label="xyzterm proot" class="mine">cargo, cross-built with the NDK linker for arm64-v8a and armeabi-v7a</td>
+            </tr>
+            <tr>
+              <th scope="row">Status</th>
+              <td data-label="C proot">Removed from the tree in v1.0.0</td>
+              <td data-label="xyzterm proot" class="mine">The engine xyzterm ships</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <header class="section-head">
+        <h2 class="headline">Pocket Linux, compared.</h2>
+        <p class="section-lede">Termux + proot-distro is the route most people take. Here is the honest difference - including where the other route is the better tool.</p>
+      </header>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <caption class="sr-only">xyzterm compared with Termux and proot-distro</caption>
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Aspect</span></th><th scope="col" class="mine">xyzterm</th><th scope="col">Termux + proot-distro</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Debian rootfs</th>
+              <td data-label="xyzterm" class="mine">Bundled in the APK per ABI. Installs on first launch, offline.</td>
+              <td data-label="Termux + proot-distro">Downloaded from GitHub releases when you run <code>proot-distro install debian</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">proot engine</th>
+              <td data-label="xyzterm" class="mine">Complete Rust port of proot. The C sources are gone from the tree.</td>
+              <td data-label="Termux + proot-distro">Upstream C proot from <code>termux/proot</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Rootfs integrity</th>
+              <td data-label="xyzterm" class="mine">CI bootstraps it with Debian's own <code>debootstrap</code> from deb.debian.org, tracking stable.</td>
+              <td data-label="Termux + proot-distro">SHA-256-checked tarballs; integrity of custom URLs is not checked.</td>
+            </tr>
+            <tr>
+              <th scope="row">Root required</th>
+              <td data-label="xyzterm" class="mine">No.</td>
+              <td data-label="Termux + proot-distro">No.</td>
+            </tr>
+            <tr>
+              <th scope="row">Terminal</th>
+              <td data-label="xyzterm" class="mine">Built in; the app is terminal-only.</td>
+              <td data-label="Termux + proot-distro">Built in, plus Termux's full package ecosystem.</td>
+            </tr>
+            <tr>
+              <th scope="row">Scope</th>
+              <td data-label="xyzterm" class="mine">No editor, file manager or marketplace, by design.</td>
+              <td data-label="Termux + proot-distro">Install anything the Termux repositories carry.</td>
+            </tr>
+            <tr>
+              <th scope="row">Backup</th>
+              <td data-label="xyzterm" class="mine">Built-in <code>.tar.gz</code>, optional encryption, auto-backup, pruning, SAF mirror.</td>
+              <td data-label="Termux + proot-distro"><code>proot-distro backup</code> writes a tar; encryption is done externally.</td>
+            </tr>
+            <tr>
+              <th scope="row">The proot cost</th>
+              <td data-label="xyzterm" class="mine">ptrace on every syscall: real Linux, not a VM, but not native speed.</td>
+              <td data-label="Termux + proot-distro">The same ptrace cost; their own docs call proot slow and potentially unstable.</td>
+            </tr>
+            <tr>
+              <th scope="row">License</th>
+              <td data-label="xyzterm" class="mine">GPL-3.0-or-later.</td>
+              <td data-label="Termux + proot-distro">GPL-3.0 for proot-distro.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="screens-note">Termux and proot-distro facts from the <a href="https://github.com/termux/proot-distro">proot-distro README</a> (v4.36.0) and <a href="https://github.com/termux/proot">termux/proot</a>. xyzterm facts from the <a href="https://github.com/vxyzview/xyzterm">xyzterm repository</a>.</p>
     </section>
 
     <section class="section" id="screens">
