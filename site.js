@@ -4,9 +4,27 @@
   /* ---------- app bar shadow + back to top ---------- */
   const appbar = document.querySelector('.appbar');
   const fab = document.querySelector('.fab');
+  const navLinks = [...document.querySelectorAll('.appbar-links a[href^="#"]')]
+    .map((a) => [a, document.querySelector(a.getAttribute('href'))])
+    .filter(([, section]) => section);
+  let lastY = window.scrollY;
   const onScroll = () => {
-    appbar.classList.toggle('is-scrolled', window.scrollY > 8);
-    if (fab) fab.classList.toggle('is-on', window.scrollY > 720);
+    const y = window.scrollY;
+    appbar.classList.toggle('is-scrolled', y > 8);
+    if (fab) {
+      // M3 behavior: the FAB steps out of the way while reading down, returns on any scroll up.
+      fab.classList.toggle('is-on', y > 720 && y <= lastY + 4);
+    }
+    const probe = y + window.innerHeight * 0.4;
+    let current = null;
+    navLinks.forEach(([, section]) => { if (section.offsetTop <= probe) current = section; });
+    navLinks.forEach(([link, section]) => {
+      const on = section === current;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    lastY = y;
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
