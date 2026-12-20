@@ -59,6 +59,23 @@
     revealTargets.forEach((el) => el.classList.add('is-in'));
   }
 
+  /* ---------- comparison seam ---------- */
+  const cmpWraps = [...document.querySelectorAll('.cmp-wrap')];
+  cmpWraps.forEach((el) => el.setAttribute('data-seam', ''));
+  if ('IntersectionObserver' in window && !reduced) {
+    const cmpIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-drawn');
+          cmpIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    cmpWraps.forEach((el) => cmpIo.observe(el));
+  } else {
+    cmpWraps.forEach((el) => el.classList.add('is-drawn'));
+  }
+
   /* ---------- hero terminal boot ---------- */
   const termBody = document.querySelector('.term-hero .term-body');
   const replay = document.querySelector('.term-replay');

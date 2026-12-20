@@ -266,14 +266,11 @@
       </div>
 
       <div class="cmp-wrap">
-        <div class="duel-head">
-          <p class="duel-kicker">C proot, in the history &rarr; Rust proot, in the app</p>
-          <div class="duel-names">
-            <span class="duel-name">C proot</span>
-            <span class="duel-vs" aria-hidden="true">vs</span>
-            <span class="duel-name duel-name-mine">xyzterm proot</span>
-          </div>
-        </div>
+        <header class="duel">
+          <p class="duel-name">C proot</p>
+          <span class="duel-vs" aria-hidden="true">vs</span>
+          <p class="duel-name duel-name-mine">xyzterm proot</p>
+        </header>
         <table class="cmp">
           <caption class="sr-only">C proot compared with xyzterm proot</caption>
           <thead>
@@ -332,64 +329,61 @@
       </header>
 
       <div class="cmp-wrap">
-        <div class="duel-head">
-          <p class="duel-kicker">The honest difference, side by side</p>
-          <div class="duel-names">
-            <span class="duel-name duel-name-mine">xyzterm</span>
-            <span class="duel-vs" aria-hidden="true">vs</span>
-            <span class="duel-name">Termux + proot-distro</span>
-          </div>
-        </div>
+        <header class="duel">
+          <p class="duel-name">Termux + proot-distro</p>
+          <span class="duel-vs" aria-hidden="true">vs</span>
+          <p class="duel-name duel-name-mine">xyzterm</p>
+        </header>
         <table class="cmp">
-          <caption class="sr-only">xyzterm compared with Termux and proot-distro</caption>
+          <caption class="sr-only">Termux and proot-distro compared with xyzterm</caption>
           <thead>
-            <tr><th scope="col"><span class="sr-only">Aspect</span></th><th scope="col" class="mine">xyzterm</th><th scope="col">Termux + proot-distro</th></tr>
+            <tr><th scope="col"><span class="sr-only">Aspect</span></th><th scope="col">Termux + proot-distro</th><th scope="col" class="mine">xyzterm</th></tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Debian rootfs</th>
-              <td data-label="xyzterm" class="mine">Bundled in the APK per ABI. Installs on first launch, offline.</td>
               <td data-label="Termux + proot-distro">Downloaded from GitHub releases when you run <code>proot-distro install debian</code>.</td>
+              <td data-label="xyzterm" class="mine">Bundled in the APK per ABI. Installs on first launch, offline.</td>
             </tr>
             <tr>
               <th scope="row">proot engine</th>
-              <td data-label="xyzterm" class="mine">Complete Rust port of proot. The C sources are gone from the tree.</td>
               <td data-label="Termux + proot-distro">Upstream C proot from <code>termux/proot</code>.</td>
+              <td data-label="xyzterm" class="mine">Complete Rust port of proot. The C sources are gone from the tree.</td>
             </tr>
             <tr>
               <th scope="row">Rootfs integrity</th>
-              <td data-label="xyzterm" class="mine">CI bootstraps it with Debian's own <code>debootstrap</code> from deb.debian.org, tracking stable.</td>
               <td data-label="Termux + proot-distro">SHA-256-checked tarballs; integrity of custom URLs is not checked.</td>
+              <td data-label="xyzterm" class="mine">CI bootstraps it with Debian's own <code>debootstrap</code> from deb.debian.org, tracking stable.</td>
             </tr>
             <tr>
               <th scope="row">Root required</th>
-              <td data-label="xyzterm" class="mine">No.</td>
               <td data-label="Termux + proot-distro">No.</td>
+              <td data-label="xyzterm" class="mine">No.</td>
             </tr>
             <tr>
               <th scope="row">Terminal</th>
-              <td data-label="xyzterm" class="mine">Built in; the app is terminal-only.</td>
               <td data-label="Termux + proot-distro">Built in, plus Termux's full package ecosystem.</td>
+              <td data-label="xyzterm" class="mine">Built in; the app is terminal-only.</td>
             </tr>
             <tr>
               <th scope="row">Scope</th>
-              <td data-label="xyzterm" class="mine">No editor, file manager or marketplace, by design.</td>
               <td data-label="Termux + proot-distro">Install anything the Termux repositories carry.</td>
+              <td data-label="xyzterm" class="mine">No editor, file manager or marketplace, by design.</td>
             </tr>
             <tr>
               <th scope="row">Backup</th>
-              <td data-label="xyzterm" class="mine">Built-in <code>.tar.gz</code>, optional encryption, auto-backup, pruning, SAF mirror.</td>
               <td data-label="Termux + proot-distro"><code>proot-distro backup</code> writes a tar; encryption is done externally.</td>
+              <td data-label="xyzterm" class="mine">Built-in <code>.tar.gz</code>, optional encryption, auto-backup, pruning, SAF mirror.</td>
             </tr>
             <tr>
               <th scope="row">The proot cost</th>
-              <td data-label="xyzterm" class="mine">ptrace on every syscall: real Linux, not a VM, but not native speed.</td>
               <td data-label="Termux + proot-distro">The same ptrace cost; their own docs call proot slow and potentially unstable.</td>
+              <td data-label="xyzterm" class="mine">ptrace on every syscall: real Linux, not a VM, but not native speed.</td>
             </tr>
             <tr>
               <th scope="row">License</th>
-              <td data-label="xyzterm" class="mine">GPL-3.0-or-later.</td>
               <td data-label="Termux + proot-distro">GPL-3.0 for proot-distro.</td>
+              <td data-label="xyzterm" class="mine">GPL-3.0-or-later.</td>
             </tr>
           </tbody>
         </table>
