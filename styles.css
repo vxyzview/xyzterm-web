@@ -857,7 +857,7 @@ code {
 .term-gate { justify-self: stretch; max-width: none; }
 .term-gate .term-body { font-size: .76rem; }
 
-/* ---------- comparisons ---------- */
+/* ---------- comparisons: tale of the tape ---------- */
 
 .sr-only {
   position: absolute;
@@ -873,27 +873,79 @@ code {
 
 .cmp-wrap {
   margin-top: 18px;
-  padding: clamp(18px, 2.6vw, 30px) clamp(18px, 3vw, 34px);
+  padding: clamp(18px, 2.6vw, 30px) clamp(18px, 3vw, 34px) clamp(8px, 1.6vw, 14px);
   overflow: hidden;
   background: var(--surface-container);
   border: 1px solid var(--surface-container-highest);
   border-radius: var(--radius-card);
 }
 
-.cmp-caption {
-  padding-bottom: 14px;
+.duel-head { margin-bottom: clamp(8px, 1.8vw, 16px); }
+
+.duel-kicker {
+  margin: 0 0 14px;
   color: var(--primary);
   font-family: var(--font-mono);
-  font-size: .74rem;
+  font-size: .72rem;
   font-weight: 600;
-  letter-spacing: .1em;
-  text-align: left;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.duel-names {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 14px);
+}
+.duel-name:first-child { justify-self: end; }
+.duel-name:last-child { justify-self: start; }
+
+.duel-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 10px 18px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 18px;
+  color: var(--on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: clamp(.78rem, 1.5vw, 1.02rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.duel-name-mine {
+  background: var(--primary);
+  border-color: transparent;
+  color: var(--on-primary);
+  box-shadow: 0 18px 44px -24px rgba(212, 171, 136, .55);
+}
+
+.duel-vs {
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 5vw, 48px);
+  aspect-ratio: 1;
+  border: 1px solid var(--outline-variant);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .cmp {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: .92rem;
 }
 
@@ -906,29 +958,48 @@ code {
 }
 
 .cmp thead th {
-  padding-block: 9px;
+  padding-block: 11px;
   border-bottom-color: var(--outline-variant);
   color: var(--outline);
   font-family: var(--font-mono);
   font-size: .7rem;
   font-weight: 600;
-  letter-spacing: .1em;
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
 
 .cmp thead th.mine { color: var(--primary); }
 
 .cmp tbody th {
-  width: 18%;
-  color: var(--on-surface);
-  font-size: .84rem;
-  font-weight: 650;
+  width: 17%;
+  padding-top: 16px;
+  color: var(--outline);
+  font-family: var(--font-mono);
+  font-size: .69rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
-.cmp td { width: 41%; color: var(--on-surface-variant); }
+.cmp td { width: 41.5%; color: var(--on-surface-variant); }
 .cmp td.mine { color: var(--on-surface); }
 .cmp tbody tr:last-child th,
 .cmp tbody tr:last-child td { border-bottom: 0; }
+
+/* the xyzterm lane */
+.cmp thead th.mine,
+.cmp td.mine {
+  padding-inline: 16px;
+  background: rgba(212, 171, 136, .07);
+}
+.cmp thead th.mine { border-radius: 14px 14px 0 0; }
+.cmp tbody tr:last-child td.mine { border-radius: 0 0 14px 14px; }
+
+.cmp tbody tr:hover th { color: var(--on-surface-variant); }
+.cmp tbody tr:hover td { background-color: var(--surface-container-high); }
+.cmp tbody tr:hover td.mine { background-color: rgba(212, 171, 136, .13); }
+
 .cmp code { font-size: .8em; }
 
 /* ---------- screenshots ---------- */
@@ -1313,7 +1384,7 @@ code {
     gap: 8px;
     width: 100%;
   }
-  .card-themes .swatch { width: auto; height: 64px; padding: 8px; font-size: .62rem; }
+  .card-themes .swatch { width: auto; height: 64px; padding: 8px; font-size: .7rem; }
   .swatches { flex-wrap: wrap; }
   .swatch { width: 64px; height: 76px; }
   .theme-card { flex-basis: 264px; }
@@ -1329,42 +1400,74 @@ code {
   .steps li { grid-template-columns: 34px minmax(0, 1fr); }
 
   .cmp thead { display: none; }
-  .cmp-caption { display: block; }
   .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
-  .cmp tr { padding: 14px 0; border-bottom: 1px solid var(--surface-container-highest); }
+  .cmp tr { padding: 16px 0; border-bottom: 1px solid var(--surface-container-highest); }
+  .cmp tr:last-child { padding-bottom: 4px; border-bottom: 0; }
   .cmp th, .cmp td { padding: 0; border: 0; }
   .cmp tbody th {
     width: auto;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     color: var(--primary);
-    font-family: var(--font-mono);
-    font-size: .72rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+    font-size: .7rem;
+    letter-spacing: .1em;
   }
-  .cmp td { margin-top: 8px; }
+  .cmp td {
+    position: relative;
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--surface-container-highest);
+    border-radius: 14px;
+    background: var(--surface-container-low);
+  }
+  .cmp td.mine {
+    border-color: rgba(212, 171, 136, .38);
+    border-radius: 14px;
+    background: rgba(212, 171, 136, .1);
+  }
   .cmp td::before {
     content: attr(data-label);
     display: block;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
     color: var(--outline);
     font-family: var(--font-mono);
-    font-size: .68rem;
-    letter-spacing: .08em;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .1em;
     text-transform: uppercase;
   }
   .cmp td.mine::before { color: var(--primary); }
+  .cmp td + td { margin-top: 28px; }
+  .cmp td + td::after {
+    content: "vs";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    padding: 2px 10px;
+    transform: translateX(-50%);
+    border: 1px solid var(--outline-variant);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
 }
 
 @media (max-width: 480px) {
   .btn { min-height: 48px; padding-inline: 20px; font-size: .9rem; }
-  .btn-sm { min-height: 38px; padding-inline: 14px; }
+  .btn-sm { min-height: 44px; padding-inline: 14px; }
+  .duel-name { padding: 8px 10px; font-size: .74rem; }
+  .duel-vs { width: 34px; }
   .hero-actions .btn { flex: 1 1 auto; }
   .shape-cookie { right: -24%; }
   .shape-arc { left: -12%; }
+  .float-chip-b { bottom: -26px; }
   .term-bar { gap: 8px; }
   .term-path { display: none; }
+  .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .card-themes .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .term-keys {
     padding-right: 40px;
@@ -1399,6 +1502,14 @@ code {
     border: 1px solid #bbb !important;
     box-shadow: none !important;
   }
+  .duel-name, .duel-vs {
+    background: #fff !important;
+    border-color: #bbb !important;
+    box-shadow: none !important;
+    color: #000 !important;
+  }
+  .duel-kicker { color: #333 !important; }
+  .cmp thead th.mine, .cmp td.mine { background: #fff !important; }
   .card-feature h3, .card-feature p, .theme-card h3, .theme-card p,
   .get-panel .headline, .steps li, .steps li strong, .tips summary, .tips ul,
   .swatch { color: #000 !important; }
