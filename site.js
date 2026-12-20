@@ -1,9 +1,13 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- app bar shadow ---------- */
+  /* ---------- app bar shadow + back to top ---------- */
   const appbar = document.querySelector('.appbar');
-  const onScroll = () => appbar.classList.toggle('is-scrolled', window.scrollY > 8);
+  const fab = document.querySelector('.fab');
+  const onScroll = () => {
+    appbar.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (fab) fab.classList.toggle('is-on', window.scrollY > 720);
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 

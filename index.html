@@ -3,7 +3,7 @@
 <head>
   <!-- Palette: M3Y OmColor, taken from the app's PreBuiltThemes.kt. Screenshot sources: assets/site/shots/PROVENANCE.json. -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>xyzterm - a real Debian Linux shell in your pocket</title>
   <meta name="description" content="A minimal, terminal-only Android app that runs a real Debian Linux environment through proot - no root, no custom ROM, no telemetry. The proot engine is written in Rust.">
   <meta name="theme-color" content="#0A0908">
@@ -34,6 +34,7 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="6" y1="18" x2="18" y2="6"/><polyline points="8 6 18 6 18 16"/></symbol>
     <symbol id="i-chev-left" viewBox="0 0 24 24"><polyline points="14.5 5 7.5 12 14.5 19"/></symbol>
     <symbol id="i-chev-right" viewBox="0 0 24 24"><polyline points="9.5 5 16.5 12 9.5 19"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><polyline points="6 14.5 12 8.5 18 14.5"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5v-1a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15 3.5 9.4A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.5 2.9c0 5.6-8.5 10.9-8.5 10.9z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z"/></symbol>
@@ -500,6 +501,10 @@
     </div>
     <p class="footer-legal">Copyright &copy; 2026 vxyzview. Free software, GPL-3.0-or-later. Made for people who live in a prompt.</p>
   </footer>
+
+  <a class="fab" href="#top" aria-label="Back to top">
+    <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
+  </a>
 
   <script src="site.js"></script>
 </body>
