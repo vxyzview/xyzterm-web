@@ -4,12 +4,17 @@
   /* ---------- app bar shadow + back to top ---------- */
   const appbar = document.querySelector('.appbar');
   const fab = document.querySelector('.fab');
+  const progress = document.querySelector('.scroll-progress');
   const navLinks = [...document.querySelectorAll('.appbar-links a[href^="#"]')]
     .map((a) => [a, document.querySelector(a.getAttribute('href'))])
     .filter(([, section]) => section);
   let lastY = window.scrollY;
   const onScroll = () => {
     const y = window.scrollY;
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+    }
     appbar.classList.toggle('is-scrolled', y > 8);
     if (fab) {
       // M3 behavior: the FAB steps out of the way while reading down, returns on any scroll up.
@@ -28,10 +33,11 @@
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 
   /* ---------- scroll reveal ---------- */
   const revealTargets = [
-    ...document.querySelectorAll('.section-head, .card, .trust-strip, .engine-panel, .phone, .theme-card, .get-panel, .close-display, .close-copy, .close-actions, .screens-note'),
+    ...document.querySelectorAll('.section-head, .card, .trust-strip, .engine-panel, .arch-step, .callout, .scroller, .get-panel, .close-display, .close-copy, .close-actions, .screens-note'),
   ];
   revealTargets.forEach((el) => {
     el.setAttribute('data-reveal', '');

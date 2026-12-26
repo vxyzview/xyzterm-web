@@ -1,21 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Palette: M3Y OmColor, taken from the app's PreBuiltThemes.kt. Screenshot sources: assets/site/shots/PROVENANCE.json. -->
+  <!-- Palette: M3Y OmColor, taken from the app's PreBuiltThemes.kt. Content mirrors xyzterm 1.1.3 (README, CHANGELOG, docs). Screenshot sources: assets/site/shots/PROVENANCE.json. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>xyzterm - a real Debian Linux shell in your pocket</title>
-  <meta name="description" content="A minimal, terminal-only Android app that runs a real Debian Linux environment through proot - no root, no custom ROM, no telemetry. The proot engine is written in Rust.">
+  <meta name="description" content="A minimal, terminal-only Android app that runs a real Debian Linux environment through tawcroot - no root, no unlocked bootloader, no custom ROM, no telemetry. Android 10+, arm64-v8a.">
   <meta name="theme-color" content="#0A0908">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="xyzterm - a real Debian Linux shell in your pocket">
-  <meta property="og:description" content="Terminal-only Android app. Real Debian through proot, no root, no telemetry, proot engine in Rust.">
+  <meta property="og:description" content="Terminal-only Android app. Real Debian through tawcroot, no root, no telemetry. Android 10+, arm64-v8a.">
   <link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-prompt" viewBox="0 0 24 24"><polyline points="4 6 10 12 4 18"/><line x1="13" y1="18" x2="20" y2="18"/></symbol>
@@ -38,6 +39,9 @@
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5v-1a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15 3.5 9.4A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.5 2.9c0 5.6-8.5 10.9-8.5 10.9z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z"/></symbol>
+    <symbol id="i-snippet" viewBox="0 0 24 24"><polyline points="8.5 6 3.5 12 8.5 18"/><polyline points="15.5 6 20.5 12 15.5 18"/><line x1="13.5" y1="4.5" x2="10.5" y2="19.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l2 2.2h7.4A2.5 2.5 0 0 1 21 9.7v7.8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
   </svg>
 
@@ -68,8 +72,9 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-copy">
+        <p class="hero-kicker"><span class="chip-dot chip-dot-cyan" aria-hidden="true"></span>Debian on Android &middot; v1.1.3</p>
         <h1 class="display">Tap the icon.<br>You're in a <span class="shell-word">shell<span class="block-cursor" aria-hidden="true"></span></span></h1>
-        <p class="lede">A real Debian Linux terminal on your Android phone. No root, no custom ROM, no telemetry - just a pocket Linux box that respects your attention.</p>
+        <p class="lede">A real Debian Linux terminal on your Android phone, through tawcroot. No root, no unlocked bootloader, no custom ROM, no telemetry - just a pocket Linux box that respects your attention.</p>
         <div class="hero-actions">
           <a class="btn btn-filled" href="https://github.com/vxyzview/xyzterm/releases/latest">
             <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
@@ -81,9 +86,9 @@
           </a>
         </div>
         <ul class="chip-row">
-          <li class="chip"><span class="chip-dot chip-dot-cyan" aria-hidden="true"></span>Android 8.0+</li>
-          <li class="chip"><span class="chip-dot" aria-hidden="true"></span>proot in Rust</li>
-          <li class="chip">GPL-3.0</li>
+          <li class="chip"><span class="chip-dot chip-dot-cyan" aria-hidden="true"></span>Android 10+ &middot; arm64-v8a</li>
+          <li class="chip"><span class="chip-dot" aria-hidden="true"></span>tawcroot in C</li>
+          <li class="chip">GPL-3.0-or-later</li>
           <li class="chip chip-tertiary">Zero telemetry</li>
         </ul>
       </div>
@@ -120,7 +125,7 @@
         </figure>
 
         <span class="float-chip float-chip-a" aria-hidden="true">no root</span>
-        <span class="float-chip float-chip-b" aria-hidden="true">arm64 &middot; arm</span>
+        <span class="float-chip float-chip-b" aria-hidden="true">arm64-v8a</span>
       </div>
     </section>
 
@@ -133,8 +138,11 @@
 
     <section class="section" id="highlights">
       <header class="section-head">
-        <h2 class="headline">Small app.<br>Whole Debian.</h2>
-        <p class="section-lede">A terminal emulator, a Debian userland and a Rust sandbox engine, with nothing else in the way. These are the parts you'll actually touch.</p>
+        <div class="section-title">
+          <p class="kicker">01 &middot; Highlights</p>
+          <h2 class="headline">Small app.<br>Whole Debian.</h2>
+        </div>
+        <p class="section-lede">A terminal emulator, a Debian arm64 userland and tawcroot, with nothing else in the way. These are the parts you'll actually touch.</p>
       </header>
 
       <div class="bento">
@@ -151,7 +159,7 @@
             <span class="icon-tile tile-tan"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
             <h3>Real Debian, no root</h3>
           </div>
-          <p>A proot userspace rootfs per ABI, bundled in the APK and installed on first launch. No unlocked bootloader, no warranty voided.</p>
+          <p>A Debian arm64 rootfs bundled in the APK and installed on first launch, offline. No unlocked bootloader, no custom ROM, no warranty voided.</p>
         </article>
 
         <article class="card card-term card-cyan">
@@ -159,7 +167,7 @@
             <span class="icon-tile tile-cyan"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
             <h3>A full terminal emulator</h3>
           </div>
-          <p>Font, size, cursor, scrollback and colors, all configurable, with in-terminal scrollback search.</p>
+          <p>Termux <code>terminal-view</code> and <code>terminal-emulator</code> under the hood. Font, size, cursor, scrollback and colors, all configurable, with in-terminal scrollback search.</p>
         </article>
 
         <article class="card">
@@ -167,23 +175,23 @@
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
             <h3>Named sessions</h3>
           </div>
-          <p>Add, rename and switch from the drawer. Sessions persist across restarts and survive backgrounding.</p>
+          <p>A drawer and tab strip for every project. Sessions persist across restarts: the active shell starts on launch, the rest when you select them.</p>
         </article>
 
         <article class="card">
           <div class="card-head">
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-keys"/></svg></span>
-            <h3>Extra keys, your way</h3>
+            <h3>Input that fits</h3>
           </div>
-          <p>ESC, CTRL, ALT, arrows, TAB and more one tap away, in Termux JSON with live validation.</p>
+          <p>A searchable command palette, extra keys in Termux JSON with live validation, hardware keyboard, mouse and gamepad support, and safe clipboard paste for multi-line text and oversized scrollback.</p>
         </article>
 
         <article class="card">
           <div class="card-head">
-            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
-            <h3>Backups that survive</h3>
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-snippet"/></svg></span>
+            <h3>Snippets, not typing</h3>
           </div>
-          <p>The whole sandbox as an optional encrypted .tar.gz, with auto-backup, pruning and a SAF mirror that outlives an uninstall.</p>
+          <p>One-tap commands with <code>$CWD</code>, <code>$CLIP</code> and <code>$DATE</code> expanded at insertion time.</p>
         </article>
 
         <article class="card">
@@ -199,8 +207,33 @@
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span>
             <h3>apt, from settings</h3>
           </div>
-          <p>Run <code>apt-get update</code>, <code>upgrade</code> and <code>dpkg-query -l</code> without leaving the app.</p>
+          <p>Run <code>apt-get update</code>, <code>apt-get upgrade</code> and <code>dpkg-query -l</code> without leaving the app, with in-place output.</p>
           <div class="card-cmd" aria-hidden="true"><span>$</span> apt-get update &amp;&amp; apt-get upgrade</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <h3>Host folders, on tap</h3>
+          </div>
+          <p>Bind custom host folders inside Debian, plus optional SAF access to your home directory.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
+            <h3>Backups that survive</h3>
+          </div>
+          <p>Full or light <code>.tar.gz</code> backups, optional encryption, cross-device restore, auto-backup with interval and retention, and an optional SAF mirror that outlives an uninstall. Light keeps the home directory and package list only.</p>
+        </article>
+
+        <article class="card card-privacy">
+          <div class="card-head">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <h3>Private by default</h3>
+          </div>
+          <p>No telemetry, no analytics and no third-party crash reporting. The optional update checker (<code>check_update</code>) is off by default.</p>
+          <div class="card-cmd" aria-hidden="true"><span>&middot;</span> no telemetry &middot; no analytics &middot; no third-party crash reporting</div>
         </article>
 
         <article class="card card-themes">
@@ -209,113 +242,147 @@
               <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg></span>
               <h3>Material 3 Expressive, all the way down</h3>
             </div>
-            <p>Springy components, bold type and terminal themes including AMOLED and Android dynamic color. This page wears <strong>M3Y OmColor</strong> - the app's own default.</p>
+            <p>Light, dark and auto modes, pure-black AMOLED, Material You dynamic color, flexible app bars and springy motion. This page wears <strong>M3Y OmColor</strong> - the app's own default.</p>
           </div>
-          <ul class="swatches" aria-label="M3Y OmColor swatches">
-            <li class="swatch swatch-tan"><span>#D4AB88</span></li>
-            <li class="swatch swatch-beige"><span>#D3C4B4</span></li>
-            <li class="swatch swatch-cyan"><span>#9CCFD8</span></li>
-            <li class="swatch swatch-dark"><span>#0A0908</span></li>
-          </ul>
+          <div class="themes-visual">
+            <ul class="swatches" aria-label="M3Y OmColor swatches">
+              <li class="swatch swatch-tan"><span>#D4AB88</span></li>
+              <li class="swatch swatch-beige"><span>#D3C4B4</span></li>
+              <li class="swatch swatch-cyan"><span>#9CCFD8</span></li>
+              <li class="swatch swatch-dark"><span>#0A0908</span></li>
+            </ul>
+            <ul class="shape-scale" aria-label="Material 3 Expressive shape scale: 8, 12, 16, 24 and 32 dp">
+              <li class="shape-tile shape-tile-8" aria-hidden="true"><span>8</span></li>
+              <li class="shape-tile shape-tile-12" aria-hidden="true"><span>12</span></li>
+              <li class="shape-tile shape-tile-16" aria-hidden="true"><span>16</span></li>
+              <li class="shape-tile shape-tile-24" aria-hidden="true"><span>24</span></li>
+              <li class="shape-tile shape-tile-32" aria-hidden="true"><span>32</span></li>
+            </ul>
+          </div>
         </article>
       </div>
 
       <ul class="trust-strip">
         <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span><strong>Zero telemetry.</strong> No analytics, no third-party crash reporting.</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Verified rootfs.</strong> Built by CI with Debian's own debootstrap.</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span><strong>Reproducible builds.</strong> Check the APK against source yourself.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Verified rootfs.</strong> Built in CI with Debian's own debootstrap, pinned to a Debian snapshot.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span><strong>Reproducible builds.</strong> Check an APK against source with the reproducible workflow.</span></li>
       </ul>
     </section>
 
     <section class="section" id="engine">
       <div class="engine-panel">
         <div class="engine-copy">
-          <h2 class="headline">proot,<br>rewritten in Rust.</h2>
-          <p class="section-lede">Debian runs without root because proot makes it so - and proot itself is Rust now. The whole native stack lives under <code>features/terminal/proot/rust</code>.</p>
+          <p class="kicker">02 &middot; Engine</p>
+          <h2 class="headline">No ptrace.<br>No root.</h2>
+          <p class="section-lede">Debian runs without root because <strong>tawcroot</strong> makes it so: a userspace chroot built on seccomp <code>RET_TRAP</code> and an in-process <code>SIGSYS</code> handler (systrap) instead of <code>ptrace</code>. The engine is vendored from <a href="https://github.com/wmww/tawc">wmww/tawc</a> under <code>features/terminal/tawcroot/engine</code>.</p>
           <ul class="fact-list">
-            <li><span class="fact-num">823</span><span>cases recorded from the original C, replayed byte for byte</span></li>
-            <li><span class="fact-num">24</span><span>CLI invocations answered by the Rust, byte-exact output</span></li>
-            <li><span class="fact-num">0</span><span><code>unwrap</code> or <code>panic!</code> where the C returns an error</span></li>
-            <li><span class="fact-num">all</span><span>exports covered by the gate: tests, fmt, clippy <code>-D warnings</code> per crate</span></li>
+            <li><span class="fact-num">C</span><span>freestanding <code>libtawcroot.so</code>, static non-PIE, built with the NDK clang</span></li>
+            <li><span class="fact-num">arm64</span><span>the only shipped ABI: <code>arm64-v8a</code>; tawcroot has no 32-bit ARM port</span></li>
+            <li><span class="fact-num">API 29</span><span>Android 10+, matching tawcroot's own Makefile target</span></li>
+            <li><span class="fact-num">MIT</span><span>vendored from <a href="https://github.com/wmww/tawc">wmww/tawc</a> at commit <code>dbbb0028</code></span></li>
           </ul>
-          <a class="btn btn-tonal" href="https://github.com/vxyzview/xyzterm/tree/main/features/terminal/proot/rust">
-            Read the Rust port
+          <a class="btn btn-tonal" href="https://github.com/vxyzview/xyzterm/tree/main/features/terminal/tawcroot/engine">
+            Read the engine
             <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
 
-        <figure class="term term-gate" aria-label="Demo: the rust-anything gate output">
+        <figure class="term term-gate" aria-label="Demo: the tawcroot build and check output">
           <div class="term-bar">
             <span class="term-tab">gate</span>
-            <span class="term-path">features/terminal/proot/rust</span>
+            <span class="term-path">features/terminal/tawcroot/engine</span>
           </div>
           <div class="term-body">
-            <div class="t-line"><span class="t-path">~$</span> <span class="t-cmd">rust-anything gate</span></div>
-            <div class="t-line t-out"><span class="t-ok">&#10003;</span> every export covered</div>
-            <div class="t-line t-out"><span class="t-ok">&#10003;</span> 823 recorded cases matching</div>
-            <div class="t-line t-out"><span class="t-ok">&#10003;</span> cargo fmt</div>
-            <div class="t-line t-out"><span class="t-ok">&#10003;</span> clippy -D warnings</div>
-            <div class="t-line t-out"><span class="t-ok">&#10003;</span> no unwrap/panic! where C returns an error</div>
-            <div class="t-line t-out"><span class="t-ok">&#10003;</span> loader path &middot; Android ABI checks</div>
-            <div class="t-line t-out"><span class="t-ok">&#10003;</span> app replay: 24 invocations</div>
+            <div class="t-line"><span class="t-path">~$</span> <span class="t-cmd">features/terminal/tawcroot/engine/android-build.sh "$ANDROID_NDK_HOME" /tmp/jniLibs</span></div>
+            <div class="t-line t-out"><span class="t-ok">&#10003;</span> android build: arm64-v8a/libtawcroot.so</div>
+            <div class="t-line"><span class="t-path">~$</span> <span class="t-cmd">readelf -h /tmp/jniLibs/arm64-v8a/libtawcroot.so</span></div>
+            <div class="t-line t-out">  Type:                              EXEC (Executable file)</div>
+            <div class="t-line t-out">  Machine:                           AArch64</div>
+            <div class="t-line t-out"><span class="t-ok">&#10003;</span> static &middot; non-PIE &middot; fixed image base 0x2000000000</div>
+            <div class="t-line t-out"><span class="t-ok">&#10003;</span> seccomp RET_TRAP + in-process SIGSYS</div>
+            <div class="t-line t-out"><span class="t-ok">&#10003;</span> no ptrace &middot; no root</div>
             <div class="t-rule"></div>
-            <div class="t-line t-ok">gate passed &middot; 24 invocations replayed</div>
+            <div class="t-line t-ok">gate passed &middot; Android 10+ (API 29) &middot; aarch64 only</div>
             <div class="t-line"><span class="t-path">~$</span> <span class="t-caret"></span></div>
           </div>
         </figure>
       </div>
 
+      <ol class="arch" aria-label="The xyzterm stack, from UI to guest rootfs">
+        <li class="arch-step">
+          <span class="arch-num">01</span>
+          <h3>Compose UI</h3>
+          <p>Kotlin and Jetpack Compose, Material 3 Expressive.</p>
+        </li>
+        <li class="arch-step">
+          <span class="arch-num">02</span>
+          <h3>Termux terminal stack</h3>
+          <p><code>terminal-view</code> and <code>terminal-emulator</code>: the grid, input and scrollback.</p>
+        </li>
+        <li class="arch-step arch-step-key">
+          <span class="arch-num">03</span>
+          <h3>tawcroot</h3>
+          <p>Freestanding C. seccomp <code>RET_TRAP</code> plus an in-process <code>SIGSYS</code> handler, path translation through bindings, faked root identity, and an in-process ELF loader.</p>
+        </li>
+        <li class="arch-step">
+          <span class="arch-num">04</span>
+          <h3>Debian arm64 rootfs</h3>
+          <p>Bundled in the APK, installed on first launch, offline.</p>
+        </li>
+      </ol>
+      <p class="callout">tawcroot is a userspace view, not a security boundary against code running under the same Android UID; Android's app sandbox still applies.</p>
+
       <div class="cmp-wrap">
         <header class="duel">
-          <p class="duel-name">C proot</p>
+          <p class="duel-name">ptrace proot</p>
           <span class="duel-vs" aria-hidden="true">vs</span>
-          <p class="duel-name duel-name-mine">xyzterm proot</p>
+          <p class="duel-name duel-name-mine">xyzterm tawcroot</p>
         </header>
         <table class="cmp">
-          <caption class="sr-only">C proot compared with xyzterm proot</caption>
+          <caption class="sr-only">ptrace-based proot compared with xyzterm's tawcroot engine</caption>
           <thead>
-            <tr><th scope="col"><span class="sr-only">Aspect</span></th><th scope="col">C proot</th><th scope="col" class="mine">xyzterm proot</th></tr>
+            <tr><th scope="col"><span class="sr-only">Aspect</span></th><th scope="col">ptrace proot</th><th scope="col" class="mine">xyzterm tawcroot</th></tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Language</th>
-              <td data-label="C proot">C</td>
-              <td data-label="xyzterm proot" class="mine">Rust</td>
+              <th scope="row">Mechanism</th>
+              <td data-label="ptrace proot">Stops on every syscall through ptrace; a separate tracer process inspects and handles it.</td>
+              <td data-label="xyzterm tawcroot" class="mine">seccomp <code>RET_TRAP</code> plus an in-process <code>SIGSYS</code> handler - the systrap technique.</td>
             </tr>
             <tr>
-              <th scope="row">Shape</th>
-              <td data-label="C proot">~40k lines of C and headers, plus a bundled talloc</td>
-              <td data-label="xyzterm proot" class="mine">56 crates, every crate with its own test suite</td>
+              <th scope="row">ptrace</th>
+              <td data-label="ptrace proot">Required.</td>
+              <td data-label="xyzterm tawcroot" class="mine">None.</td>
             </tr>
             <tr>
-              <th scope="row">Memory</th>
-              <td data-label="C proot">Manual, through a talloc arena</td>
-              <td data-label="xyzterm proot" class="mine">Owned values. <code>unsafe</code> only at the OS boundary, each block with its <code>SAFETY:</code> reason</td>
+              <th scope="row">Root</th>
+              <td data-label="ptrace proot">Not required.</td>
+              <td data-label="xyzterm tawcroot" class="mine">Not required.</td>
             </tr>
             <tr>
-              <th scope="row">Errors</th>
-              <td data-label="C proot">Error codes returned as errno</td>
-              <td data-label="xyzterm proot" class="mine"><code>Result&lt;T, i32&gt;</code> carrying the C's own errno - and the same message text</td>
-            </tr>
-            <tr>
-              <th scope="row">Proof</th>
-              <td data-label="C proot">The reference behavior itself</td>
-              <td data-label="xyzterm proot" class="mine">823 cases recorded from the C, replayed byte for byte; 24 CLI invocations, byte-exact, answered entirely by the Rust; 1,334 tests</td>
-            </tr>
-            <tr>
-              <th scope="row">Coverage</th>
-              <td data-label="C proot">The extensions, the loader, seccomp, ptrace/wait, the 32-on-64 ABI plumbing</td>
-              <td data-label="xyzterm proot" class="mine">All of it: fake ids, hidden files, symlink size, port switch, kernel compatibility, hard links, SysV IPC, ashmem, netlink, seccomp/SIGSYS, ptrace/wait, 32-on-64</td>
+              <th scope="row">Translation</th>
+              <td data-label="ptrace proot">Path translation inside the tracer process.</td>
+              <td data-label="xyzterm tawcroot" class="mine">Path translation through bindings, a hardlink store, memfd-backed <code>/dev/shm</code>, SysV IPC brokering and an in-process ELF loader.</td>
             </tr>
             <tr>
               <th scope="row">Build</th>
-              <td data-label="C proot">CMake and the NDK</td>
-              <td data-label="xyzterm proot" class="mine">cargo, cross-built with the NDK linker for arm64-v8a and armeabi-v7a</td>
+              <td data-label="ptrace proot">C, built for the host or the device.</td>
+              <td data-label="xyzterm tawcroot" class="mine">C, freestanding and static non-PIE: <code>libtawcroot.so</code> built with the NDK clang, fixed image base <code>0x2000000000</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Shipped ABI</th>
+              <td data-label="ptrace proot">Wherever the port is built.</td>
+              <td data-label="xyzterm tawcroot" class="mine"><code>arm64-v8a</code> only; tawcroot has no 32-bit ARM port.</td>
+            </tr>
+            <tr>
+              <th scope="row">License</th>
+              <td data-label="ptrace proot">GPL-2.0.</td>
+              <td data-label="xyzterm tawcroot" class="mine">MIT, vendored from <code>wmww/tawc</code>.</td>
             </tr>
             <tr>
               <th scope="row">Status</th>
-              <td data-label="C proot">Removed from the tree in v1.0.0</td>
-              <td data-label="xyzterm proot" class="mine">The engine xyzterm ships</td>
+              <td data-label="ptrace proot">Not used by xyzterm.</td>
+              <td data-label="xyzterm tawcroot" class="mine">The engine xyzterm ships since 1.0.0.</td>
             </tr>
           </tbody>
         </table>
@@ -324,7 +391,10 @@
 
     <section class="section" id="compare">
       <header class="section-head">
-        <h2 class="headline">Pocket Linux, compared.</h2>
+        <div class="section-title">
+          <p class="kicker">03 &middot; Compare</p>
+          <h2 class="headline">Pocket Linux, compared.</h2>
+        </div>
         <p class="section-lede">Termux + proot-distro is the route most people take. Here is the honest difference - including where the other route is the better tool.</p>
       </header>
 
@@ -343,17 +413,22 @@
             <tr>
               <th scope="row">Debian rootfs</th>
               <td data-label="Termux + proot-distro">Downloaded from GitHub releases when you run <code>proot-distro install debian</code>.</td>
-              <td data-label="xyzterm" class="mine">Bundled in the APK per ABI. Installs on first launch, offline.</td>
+              <td data-label="xyzterm" class="mine">Bundled in the APK for <code>arm64-v8a</code>. Installs on first launch, offline.</td>
             </tr>
             <tr>
-              <th scope="row">proot engine</th>
-              <td data-label="Termux + proot-distro">Upstream C proot from <code>termux/proot</code>.</td>
-              <td data-label="xyzterm" class="mine">Complete Rust port of proot. The C sources are gone from the tree.</td>
+              <th scope="row">Sandbox engine</th>
+              <td data-label="Termux + proot-distro">Upstream C proot from <code>termux/proot</code>, built on ptrace.</td>
+              <td data-label="xyzterm" class="mine">tawcroot from <code>wmww/tawc</code>: C, seccomp <code>RET_TRAP</code> plus an in-process <code>SIGSYS</code> handler. Vendored at <code>features/terminal/tawcroot/engine</code>.</td>
             </tr>
             <tr>
               <th scope="row">Rootfs integrity</th>
               <td data-label="Termux + proot-distro">SHA-256-checked tarballs; integrity of custom URLs is not checked.</td>
-              <td data-label="xyzterm" class="mine">CI bootstraps it with Debian's own <code>debootstrap</code> from deb.debian.org, tracking stable.</td>
+              <td data-label="xyzterm" class="mine">Built with Debian's official <code>debootstrap</code> from deb.debian.org, pinned to a Debian snapshot in <code>gradle/debian-snapshot.txt</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Platform</th>
+              <td data-label="Termux + proot-distro">Termux's supported devices.</td>
+              <td data-label="xyzterm" class="mine">Android 10+ (<code>minSdk 29</code>), <code>arm64-v8a</code> only.</td>
             </tr>
             <tr>
               <th scope="row">Root required</th>
@@ -363,7 +438,7 @@
             <tr>
               <th scope="row">Terminal</th>
               <td data-label="Termux + proot-distro">Built in, plus Termux's full package ecosystem.</td>
-              <td data-label="xyzterm" class="mine">Built in; the app is terminal-only.</td>
+              <td data-label="xyzterm" class="mine">Termux <code>terminal-view</code> and <code>terminal-emulator</code> built in; the app is terminal-only.</td>
             </tr>
             <tr>
               <th scope="row">Scope</th>
@@ -373,12 +448,12 @@
             <tr>
               <th scope="row">Backup</th>
               <td data-label="Termux + proot-distro"><code>proot-distro backup</code> writes a tar; encryption is done externally.</td>
-              <td data-label="xyzterm" class="mine">Built-in <code>.tar.gz</code>, optional encryption, auto-backup, pruning, SAF mirror.</td>
+              <td data-label="xyzterm" class="mine">Built-in full or light <code>.tar.gz</code>, optional encryption, cross-device restore, auto-backup with retention, optional SAF mirror.</td>
             </tr>
             <tr>
-              <th scope="row">The proot cost</th>
-              <td data-label="Termux + proot-distro">The same ptrace cost; their own docs call proot slow and potentially unstable.</td>
-              <td data-label="xyzterm" class="mine">ptrace on every syscall: real Linux, not a VM, but not native speed.</td>
+              <th scope="row">The sandbox cost</th>
+              <td data-label="Termux + proot-distro">The ptrace cost; their own docs call proot slow and potentially unstable.</td>
+              <td data-label="xyzterm" class="mine">seccomp and SIGSYS trap every syscall: real Linux, not a VM, but not native speed.</td>
             </tr>
             <tr>
               <th scope="row">License</th>
@@ -388,12 +463,15 @@
           </tbody>
         </table>
       </div>
-      <p class="screens-note">Termux and proot-distro facts from the <a href="https://github.com/termux/proot-distro">proot-distro README</a> (v4.36.0) and <a href="https://github.com/termux/proot">termux/proot</a>. xyzterm facts from the <a href="https://github.com/vxyzview/xyzterm">xyzterm repository</a>.</p>
+      <p class="screens-note">Termux and proot-distro facts from the <a href="https://github.com/termux/proot-distro">proot-distro README</a> (v4.36.0) and <a href="https://github.com/termux/proot">termux/proot</a>. xyzterm facts from the <a href="https://github.com/vxyzview/xyzterm">xyzterm repository</a> (v1.1.3).</p>
     </section>
 
     <section class="section" id="screens">
       <header class="section-head screens-head">
-        <h2 class="headline">In the hand.</h2>
+        <div class="section-title">
+          <p class="kicker">04 &middot; Screens</p>
+          <h2 class="headline">In the hand.</h2>
+        </div>
         <div class="scroller-btns">
           <button class="icon-btn icon-btn-outline" type="button" data-scroll="prev" aria-label="Previous screenshots" aria-controls="shot-scroller">
             <svg class="icon" aria-hidden="true"><use href="#i-chev-left"/></svg>
@@ -445,11 +523,19 @@
     <section class="section" id="get">
       <div class="get-panel">
         <div class="get-copy">
+          <p class="kicker">05 &middot; Get started</p>
           <h2 class="headline">Pocket Debian,<br>three taps away.</h2>
           <ol class="steps">
-            <li><span class="step-num">1</span><span><strong>Install</strong> the APK matching your device's ABI from <a href="https://github.com/vxyzview/xyzterm/releases/latest">GitHub Releases</a> - or build it yourself.</span></li>
+            <li><span class="step-num">1</span><span><strong>Install</strong> the <code>arm64-v8a</code> APK from <a href="https://github.com/vxyzview/xyzterm/releases/latest">GitHub Releases</a> - or build it yourself.</span></li>
             <li><span class="step-num">2</span><span><strong>Open xyzterm.</strong> The bundled Debian rootfs installs automatically on first launch. No download, no network.</span></li>
             <li><span class="step-num">3</span><span><strong>You're in a real Debian Linux shell.</strong> Run <code>setup-vanilla</code> for python3, Node.js, git, ripgrep and the rest.</span></li>
+          </ol>
+          <p class="flow-label">First launch</p>
+          <ol class="flow" aria-label="First-launch onboarding flow">
+            <li>Terms</li>
+            <li>Permissions</li>
+            <li>Installing</li>
+            <li>Success</li>
           </ol>
           <div class="get-actions">
             <a class="btn btn-filled-light" href="https://github.com/vxyzview/xyzterm/releases/latest">Get the latest APK</a>
@@ -459,16 +545,19 @@
 
         <div class="get-side">
           <div class="code-block">
-            <div class="code-head"><span>sh</span><button class="copy-btn" type="button" data-copy="apt-get update &amp;&amp; apt-get upgrade">Copy</button></div>
-            <pre><code><span class="c-prompt">$</span> apt-get update &amp;&amp; apt-get upgrade</code></pre>
+            <div class="code-head"><span>sh</span><button class="copy-btn" type="button" data-copy="setup-vanilla">Copy</button></div>
+            <pre><code><span class="c-prompt">$</span> setup-vanilla</code></pre>
           </div>
           <details class="tips">
             <summary>First-launch tips</summary>
             <ul>
               <li>Debian installs from the bundled asset - first launch needs no network.</li>
-              <li>Long-press, or the drawer, manages sessions: one per project.</li>
+              <li>The drawer (&#9776;) manages sessions: one per project, and only the active shell starts on launch.</li>
               <li>The gear opens terminal settings: fonts, cursor, scrollback, backups.</li>
               <li>Broken extra-keys JSON? The editor validates live; <em>Reset all</em> restores defaults.</li>
+              <li><code>setup-vanilla</code> installs python3, pip, venv, Node.js, npm, ripgrep, fd, uv, ffmpeg, ImageMagick, git, gh, openssh-client and build-essential. It needs network.</li>
+              <li>Building locally needs JDK 25, the Android SDK with NDK <code>30.0.16248370</code>, and <code>make</code>.</li>
+              <li>Coming from a pre-1.0.0 build? Uninstall first; 1.0.0 onward installs in place.</li>
             </ul>
           </details>
         </div>
@@ -504,12 +593,13 @@
         <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46623">F-Droid (pending)</a>
         <a href="https://github.com/vxyzview/xyzterm/blob/main/docs/KEYBINDS.md">Keybinds</a>
         <a href="https://github.com/vxyzview/xyzterm/blob/main/docs/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/vxyzview/xyzterm/blob/main/SUPPORT.md">Support</a>
         <a href="https://github.com/vxyzview/xyzterm/blob/main/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/vxyzview/xyzterm/blob/main/SECURITY.md">Security</a>
         <a href="https://github.com/vxyzview/xyzterm/blob/main/LICENSE">License</a>
       </nav>
     </div>
-    <p class="footer-legal">Copyright &copy; 2026 vxyzview. Free software, GPL-3.0-or-later. Made for people who live in a prompt.</p>
+    <p class="footer-legal">xyzterm 1.1.3 &middot; Copyright &copy; 2026 vxyzview. Free software, GPL-3.0-or-later. Made for people who live in a prompt.</p>
   </footer>
 
   <a class="fab" href="#top" aria-label="Back to top">
