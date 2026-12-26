@@ -39,7 +39,7 @@
 :root {
   color-scheme: dark;
 
-  /* M3Y OmColor - dark roles */
+  /* M3Y OmColor - dark roles, exact values from xyzterm 1.1.3 PreBuiltThemes.kt */
   --primary: #D4AB88;
   --on-primary: #362F25;
   --primary-container: #4E463A;
@@ -53,16 +53,16 @@
   --tertiary-container: #1E4D52;
   --on-tertiary-container: #BCEBF0;
   --error: #FFB4AB;
-  --surface: #0A0908;
-  --surface-container-lowest: #000000;
-  --surface-container-low: #0A0908;
-  --surface-container: #121110;
-  --surface-container-high: #1A1816;
-  --surface-container-highest: #23201D;
+  --surface: #121110;
+  --surface-container-lowest: #0A0908;
+  --surface-container-low: #161412;
+  --surface-container: #23201D;
+  --surface-container-high: #2C2824;
+  --surface-container-highest: #362F25;
   --on-surface: #E6E1DA;
-  --on-surface-variant: #CBC5BA;
+  --on-surface-variant: #D3C4B4;
   --outline: #968F85;
-  --outline-variant: #2A2622;
+  --outline-variant: #4E463A;
 
   /* OmColor - light roles, for the install panel */
   --l-primary: #675E51;
@@ -114,6 +114,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
   scrollbar-color: var(--primary-container) transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -588,7 +590,7 @@ code {
   top: -6px;
   left: 6%;
   background: var(--on-surface);
-  color: #0A0908;
+  color: var(--surface);
   transform: rotate(-5deg);
 }
 .float-chip-b {
@@ -883,7 +885,7 @@ code {
 .swatch-tan { background: var(--primary); color: var(--on-primary); }
 .swatch-beige { background: var(--secondary); color: var(--on-secondary); }
 .swatch-cyan { background: var(--tertiary); color: var(--on-tertiary); }
-.swatch-dark { background: #0A0908; color: var(--outline); border: 1px solid var(--outline-variant); }
+.swatch-dark { background: var(--surface); color: var(--outline); border: 1px solid var(--outline-variant); }
 
 .trust-strip {
   display: grid;
@@ -1231,9 +1233,10 @@ code {
 
 .screens-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: clamp(14px, 3vw, 24px);
 }
 .scroller-btns { display: flex; gap: 8px; }
 
@@ -1598,7 +1601,6 @@ code {
 /* ---------- responsive ---------- */
 
 @media (max-width: 1080px) {
-  .appbar-links { display: none; }
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero-visual { margin-top: 8px; }
   .term-hero { justify-self: center; }
@@ -1614,8 +1616,8 @@ code {
   .trust-strip { grid-template-columns: 1fr; gap: 14px; }
 }
 
-/* Tablets keep the in-page nav: the app bar wraps into two rows. */
-@media (max-width: 1080px) and (min-width: 481px) {
+/* Below desktop the in-page nav wraps into a second row instead of disappearing. */
+@media (max-width: 1080px) {
   html { scroll-padding-top: 142px; }
   .appbar {
     flex-wrap: wrap;
@@ -1628,11 +1630,23 @@ code {
     order: 3;
     flex-basis: 100%;
     margin: 0;
+    padding-right: 28px;
     overflow-x: auto;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
   }
   .appbar-links::-webkit-scrollbar { display: none; }
-  .appbar-links a { padding: 8px 12px; font-size: .82rem; }
+  .appbar-links a { padding: 8px 12px; font-size: .82rem; white-space: nowrap; }
+}
+
+/* The theme card stacks before the copy column gets squeezed on tablets. */
+@media (max-width: 900px) {
+  .card-themes { flex-direction: column; align-items: flex-start; }
+  .themes-copy { max-width: none; }
+  .themes-visual { align-items: flex-start; width: 100%; }
+  .shape-scale { flex-wrap: wrap; }
 }
 
 @media (max-width: 720px) {
@@ -1641,9 +1655,6 @@ code {
   .hero { padding-top: 26px; }
   .card { grid-column: span 12; min-height: 0; }
   .card-feature { min-height: 320px; }
-  .card-themes { flex-direction: column; align-items: flex-start; }
-  .themes-visual { align-items: flex-start; width: 100%; }
-  .shape-scale { flex-wrap: wrap; }
   .arch { grid-template-columns: 1fr; }
   .arch-step { padding: 18px; }
   .card-themes .swatches {
@@ -1734,8 +1745,10 @@ code {
 }
 
 @media (max-width: 480px) {
+  html { scroll-padding-top: 132px; }
   .btn { min-height: 48px; padding-inline: 20px; font-size: .9rem; }
   .btn-sm { min-height: 44px; padding-inline: 14px; }
+  .appbar-links a { padding: 7px 10px; font-size: .78rem; }
   .duel-name { padding: 8px 10px; font-size: .74rem; }
   .duel-vs { width: 34px; }
   .hero-actions .btn { flex: 1 1 auto; }
@@ -1745,6 +1758,7 @@ code {
   .term-bar { gap: 8px; }
   .term-path { display: none; }
   .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .card-themes { padding: 26px 22px; }
   .card-themes .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .term-keys {
     padding-right: 40px;
